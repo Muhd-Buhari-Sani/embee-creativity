@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Gallery from '../components/Gallery.astro';
+import { CATEGORIES } from '../data/prices';
+import { wa } from '../data/site';
+---
+<Base title="Price List" path="/price-list/" description="EmBee Creativity price list in Naira: business cards, paper bags, labels, polythene bags, wedding invitation cards, frames, customised items and banners.">
+  <section class="page-hero on-dark">
+    <div class="big-mark" data-parallax="0.1"></div>
+    <div class="wrap" data-stagger>
+      <span class="eyebrow" data-reveal>Price list</span>
+      <h1 data-reveal>Clear prices, <em>no surprises.</em></h1>
+      <p class="lead" data-reveal>Graphic design &amp; printing prices, organised by product.</p>
+    </div>
+  </section>
+
+  <div class="tabs-wrap">
+    <div class="tabs" role="navigation" aria-label="Price categories">
+      {CATEGORIES.map((c, i) => <a class:list={['tab', { on: i === 0 }]} href={`#${c.id}`}>{c.name}</a>)}
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-top:1.6rem">
+    <div class="note-bar" data-reveal>All prices are in Nigerian Naira (₦). Tap any “Order on WhatsApp” button to send us your order.</div>
+
+    {CATEGORIES.map((c, i) => (
+      <section class="cat" id={c.id}>
+        <div class="cat-head" data-reveal>
+          <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{c.name}</h2>
+          <p>{c.intro}</p>
+          <a class="btn btn-wa" style="margin-top:.6rem" href={wa(`Hello EmBee Creativity, I'd like to order ${c.name}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />Order on WhatsApp</a>
+        </div>
+        <div class="cat-body">
+          <Gallery folder={c.imageFolder} alt={c.name} art={null} />
+          <div class:list={['cat-body', { two: c.groups.filter((g) => g.rows || g.subgroups).length > 1 && c.id !== 'polythene-bags' }]}>
+            {c.groups.map((g) => (
+              c.id === 'banner' ? (
+                <div class="quote-card" data-reveal>
+                  <div class="qt">Price on <em>quotation.</em></div>
+                  <p>{g.note}</p>
+                  <a class="btn btn-accent" style="justify-self:start" href={wa('Hello EmBee Creativity, I need a banner quotation. My size is: ')} target="_blank" rel="noopener"><Icon name="whatsapp" />Request a quote</a>
+                </div>
+              ) : g.note && !g.rows && !g.subgroups ? (
+                <div class="grp" data-reveal>
+                  {g.title && <h3>{g.title}</h3>}
+                  <div class="rule">{g.note}</div>
+                </div>
+              ) : (
+                <div class="grp" data-reveal>
+                  {g.title && <h3>{g.title}</h3>}
+                  {g.rows && (
+                    <ul class="rows">
+                      {g.rows.map((r) => (
+                        <li class="row"><span class="lb">{r.label}</span><span class="dots"></span><span class="pr">{r.price}{r.unit && <small>{r.unit}</small>}</span></li>
+                      ))}
+                    </ul>
+                  )}
+                  {g.subgroups && g.subgroups.map((s) => (
+                    <div class="sub">
+                      <h4>{s.title}</h4>
+                      <ul class="rows">
+                        {s.rows.map((r) => (
+                          <li class="row"><span class="lb">{r.label}</span><span class="dots"></span><span class="pr">{r.price}{r.unit && <small>{r.unit}</small>}</span></li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  {g.note && <div class="rule" style="margin-top:.6rem">{g.note}</div>}
+                </div>
+              )
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="section cta on-dark">
+    <div class="big-mark" data-parallax="0.12"></div>
+    <div class="wrap" data-stagger>
+      <span class="eyebrow light" data-reveal>Need something else?</span>
+      <h2 data-reveal>Don't see it? <em>Just ask.</em></h2>
+      <p class="lead" data-reveal>Message us with what you have in mind.</p>
+      <div class="btn-row" data-reveal>
+        <a class="btn btn-accent" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" />Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>

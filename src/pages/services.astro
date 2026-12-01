@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Gallery from '../components/Gallery.astro';
+import { wa } from '../data/site';
+
+const services = [
+  { id: 'graphic-design', n: '01', t: 'Graphic design', folder: 'graphic-design', art: 0,
+    d: 'Great print starts with great design. We create artwork that is clean, on-brand and ready to print.',
+    list: ['Business card designs', 'Label and packaging artwork', 'Wedding and event invitation designs', 'Banner and print-ready artwork'] },
+  { id: 'printing', n: '02', t: 'Printing', folder: 'printing', art: 1,
+    d: 'Quality printing on the items your business and events need, in small or large quantities.',
+    list: ['Business cards', 'Paper bags (A2, A3, A4)', 'Circular and rectangular labels', 'Polythene bags and singlets', 'Invitation cards and banners'] },
+  { id: 'branding', n: '03', t: 'Branding', folder: 'branding', art: 2,
+    d: 'Make every touchpoint look like one brand, from the bag a customer carries to the label on your product.',
+    list: ['Branded paper and polythene bags', 'Labels and stickers', 'Business cards that match your look', 'A consistent style across your print'] },
+  { id: 'customized-products', n: '04', t: 'Customized products', folder: 'customized-products', art: 3,
+    d: 'Personalised pieces for events, teams and gifts, made with your name, logo or message.',
+    list: ['Graduation T-shirts', 'Customized caps and trucker hats', 'Customized sashes', 'Mugs and magic cups', 'Frames'] },
+];
+---
+<Base title="Services" path="/services/" description="Graphic design, printing, branding and customised products from EmBee Creativity: business cards, bags, labels, invitations, T-shirts, caps, mugs and more.">
+  <section class="page-hero on-dark">
+    <div class="big-mark" data-parallax="0.1"></div>
+    <div class="wrap" data-stagger>
+      <span class="eyebrow" data-reveal>Our services</span>
+      <h1 data-reveal>Design it. Print it. <em>Brand it.</em></h1>
+      <p class="lead" data-reveal>Everything your business or event needs, from the first sketch to the finished print.</p>
+    </div>
+  </section>
+
+  {services.map((s) => (
+    <section class="svc" id={s.id} style="scroll-margin-top: var(--header-h)">
+      <div class="wrap">
+        <div class="txt" data-stagger>
+          <span class="num" data-reveal>{s.n}</span>
+          <h2 data-reveal>{s.t}</h2>
+          <p class="lead" data-reveal>{s.d}</p>
+          <ul data-reveal>{s.list.map((li) => <li>{li}</li>)}</ul>
+          <div class="btn-row" data-reveal>
+            <a class="btn btn-wa" href={wa(`Hello EmBee Creativity, I'd like to ask about ${s.t.toLowerCase()}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" />Ask about {s.t.toLowerCase()}</a>
+          </div>
+        </div>
+        <Gallery folder={s.folder} alt={s.t} art={s.art} />
+      </div>
+    </section>
+  ))}
+
+  <section class="section cta on-dark">
+    <div class="big-mark" data-parallax="0.12"></div>
+    <div class="wrap" data-stagger>
+      <span class="eyebrow light" data-reveal>Prices</span>
+      <h2 data-reveal>See exactly what it <em>costs.</em></h2>
+      <p class="lead" data-reveal>Every product, clearly priced and organised by category.</p>
+      <div class="btn-row" data-reveal>
+        <a class="btn btn-accent" href="/price-list/">View price list <Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+</Base>

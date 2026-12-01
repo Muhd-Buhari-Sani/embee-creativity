@@ -1,0 +1,38 @@
+---
+import { Image, getImage } from 'astro:assets';
+
+const { folder, alt = '', single = false, art = 0, label = '' } = Astro.props;
+
+const all = import.meta.glob('/src/assets/images/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
+
+// Pick this folder's images and sort 1.jpg, 2.jpg, 10.jpg in true numeric order.
+const files = Object.entries(all)
+  .filter(([p]) => p.split('/').slice(-2)[0] === folder)
+  .sort(([a], [b]) => a.split('/').pop()!.localeCompare(b.split('/').pop()!, undefined, { numeric: true }))
+  .map(([, img]) => img);
+
+const items = await Promise.all(
+  files.map(async (img) => ({
+    img,
+    full: (await getImage({ src: img, width: 1600, format: 'webp', quality: 80 })).src,
+  }))
+);
+---
+{items.length > 0 ? (
+  <div class:list={['gal', { single: items.length === 1 }]} data-reveal>
+    <div class="strip">
+      {items.map((it, i) => (
+        <button class="shot" type="button" data-full={it.full} data-alt={`${alt} ${i + 1}`} aria-label={`View ${alt} photo ${i + 1} larger`}>
+          <Image src={it.img} width={640} height={800} quality={72} alt={`${alt} ${i + 1}`} loading="lazy" decoding="async" widths={[360, 640]} sizes="(max-width: 600px) 74vw, 360px" />
+        </button>
+      ))}
+    </div>
+    {items.length > 1 && <div class="hint"><Fragment set:html={'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>'} />Swipe to see more</div>}
+  </div>
+) : (
+  art !== null && (
+    <div class="art-wide" data-reveal="zoom">
+      <div class={`art a${art}`}><div class="mk"></div></div>
+    </div>
+  )
+)}

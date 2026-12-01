@@ -1,0 +1,27 @@
+---
+import { NAV, SITE, LINKS, wa } from '../data/site';
+---
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div class="f-logo" role="img" aria-label={SITE.name}></div>
+      <p style="margin-top:1.2rem">{SITE.tagline}. Business cards, paper bags, labels, invitations and customised gifts, designed and printed for you.</p>
+    </div>
+    <div class="f-cols">
+      <div>
+        <h4>Explore</h4>
+        <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <ul>
+          <li><a href={wa()} target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href={LINKS.instagram} target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href={LINKS.tiktok} target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href={LINKS.email}>Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-base" style="grid-column:1/-1"><span>© {new Date().getFullYear()} {SITE.name}</span><span>{SITE.phoneDisplay}</span></div>
+  </div>
+</footer>

@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { CATEGORIES } from '../data/prices';
+import { wa } from '../data/site';
+import { Image } from 'astro:assets';
+
+// Featured cards pull the first photo from each folder when you add one.
+const featuredIds = ['business-cards', 'paper-bags', 'labels', 'polythene-bags', 'wedding-invitation-cards', 'customized-items'];
+const featured = featuredIds.map((id) => CATEGORIES.find((c) => c.id === id)!);
+const all = import.meta.glob('/src/assets/images/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
+const first = (folder: string) =>
+  Object.entries(all)
+    .filter(([p]) => p.split('/').slice(-2)[0] === folder)
+    .sort(([a], [b]) => a.split('/').pop()!.localeCompare(b.split('/').pop()!, undefined, { numeric: true }))[0]?.[1];
+
+const pillars = [
+  { n: '01', t: 'Graphic design', d: 'Cards, labels, invitations and print-ready artwork, designed to look sharp and sell your brand.', href: '/services/#graphic-design' },
+  { n: '02', t: 'Printing', d: 'Business cards, paper bags, polythene bags, labels, invitation cards and banners, printed clean.', href: '/services/#printing' },
+  { n: '03', t: 'Branding', d: 'A consistent look across everything your customers hold, from bags and labels to cards.', href: '/services/#branding' },
+  { n: '04', t: 'Customized products', d: 'Personalised T-shirts, caps, sashes, mugs and magic cups for events and gifts.', href: '/services/#customized-products' },
+];
+const marquee = ['Business Cards', 'Paper Bags', 'Labels', 'Polythene Bags', 'Wedding Invitations', 'Frames', 'Custom Mugs', 'Banners', 'Branding'];
+---
+<Base path="/" description="EmBee Creativity: graphic design and printing for business cards, paper bags, labels, polythene bags, invitation cards, frames, custom gifts and banners. Order on WhatsApp.">
+  <section class="hero on-dark">
+    <i class="crop tl"></i><i class="crop tr"></i>
+    <div class="wrap hero-copy" data-stagger>
+      <span class="eyebrow" data-reveal>Graphic design &amp; printing</span>
+      <h1 data-reveal>Beautiful print, <em>designed</em> for your brand.</h1>
+      <p class="lead" data-reveal>From business cards and paper bags to labels, invitation cards and customised gifts, EmBee Creativity designs and prints it all in one place.</p>
+      <div class="btn-row" data-reveal>
+        <a class="btn btn-accent" href={wa('Hello EmBee Creativity, I would like to place an order.')} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" />Chat on WhatsApp</a>
+        <a class="btn btn-ghost" href="/price-list/">See price list <Icon name="arrow" /></a>
+      </div>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      <div class="scene" data-reveal="zoom">
+        <div class="stack">
+          <div class="floor"></div>
+          <div class="it c3"><div class="in"><div class="face"><div class="bars"><i></i><i></i><i></i></div><span class="tag">Printed to impress</span></div></div></div>
+          <div class="it c1"><div class="in"><div class="face"><div class="lg"></div><span class="cw">CREATIVITY</span></div></div></div>
+          <div class="it bag"><div class="in"><div class="face"><div class="lg"></div></div></div></div>
+          <div class="it lbl"><div class="in"><div class="face"><div class="lg"></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      {[0, 1].map(() => marquee.map((m) => <span>{m}</span>))}
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="stick" data-stagger>
+        <span class="eyebrow" data-reveal>What we do</span>
+        <h2 data-reveal style="margin-top:1rem">One studio for design, print and <em>brand.</em></h2>
+        <p class="lead" data-reveal style="margin-top:1.2rem">Tell us what you need and we handle the design and the printing, so what reaches your customers looks professional.</p>
+      </div>
+      <div class="pillars">
+        {pillars.map((p, i) => (
+          <a class="pillar" href={p.href} data-reveal style={`--d:${i * 90}`}>
+            <span class="n">{p.n}</span>
+            <div><h3>{p.t}</h3><p>{p.d}</p></div>
+            <span class="go"><Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section feat">
+    <div class="wrap">
+      <div class="feat-head" data-stagger>
+        <span class="eyebrow" data-reveal>Featured services</span>
+        <h2 data-reveal>Popular on our <em>price list.</em></h2>
+      </div>
+      <div class="rail">
+        {featured.map((c, i) => {
+          const img = first(c.imageFolder);
+          return (
+            <a class="card" href={`/price-list/#${c.id}`} data-reveal style={`--d:${i * 80}`}>
+              <div class="media">
+                {img ? <Image src={img} width={640} height={512} quality={70} alt={c.name} widths={[400, 640]} sizes="(max-width:767px) 78vw, 380px" loading="lazy" />
+                     : <div class={`art a${i % 4}`}><div class="mk"></div></div>}
+              </div>
+              <div class="body">
+                <h3>{c.name}</h3>
+                <div class="price"><span>From {c.from}</span>{c.fromUnit && <small>{c.fromUnit}</small>}</div>
+                <span class="more">View prices <Icon name="arrow" /></span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+      <div style="margin-top:.5rem" data-reveal>
+        <a class="btn" href="/price-list/">Full price list <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>How it works</span>
+      <h2 data-reveal style="margin-top:1rem">Order in <em>three</em> easy steps.</h2>
+      <div class="steps">
+        <div class="step" data-reveal><h3>Message us</h3><p>Tell us what you want on WhatsApp: the item, the quantity and your idea.</p></div>
+        <div class="step" data-reveal style="--d:100"><h3>Approve the design</h3><p>Send your logo or let us design for you, then confirm it looks right.</p></div>
+        <div class="step" data-reveal style="--d:200"><h3>We print it</h3><p>Once everything is confirmed, we print your order.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta on-dark">
+    <div class="big-mark" data-parallax="0.12"></div>
+    <div class="wrap" data-stagger>
+      <span class="eyebrow light" data-reveal>Let's start</span>
+      <h2 data-reveal>Ready to print something <em>beautiful?</em></h2>
+      <p class="lead" data-reveal>Send us a message. Clear prices and simple ordering.</p>
+      <div class="btn-row" data-reveal>
+        <a class="btn btn-accent" href={wa('Hello EmBee Creativity, I would like to place an order.')} target="_blank" rel="noopener" data-magnetic><Icon name="whatsapp" />Chat on WhatsApp</a>
+        <a class="btn btn-ghost" href="/contact/">Other ways to reach us</a>
+      </div>
+    </div>
+  </section>
+</Base>

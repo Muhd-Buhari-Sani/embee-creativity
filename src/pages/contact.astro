@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, LINKS, wa } from '../data/site';
+
+const topics = ['Business cards', 'Paper bags', 'Labels', 'Polythene bags', 'Wedding invitations', 'Frames', 'Custom T-shirts & caps', 'Mugs', 'Banner quote'];
+---
+<Base title="Contact" path="/contact/" description="Contact EmBee Creativity on WhatsApp, Instagram, TikTok or email to order graphic design and printing.">
+  <section class="page-hero on-dark">
+    <div class="big-mark" data-parallax="0.1"></div>
+    <div class="wrap" data-stagger>
+      <span class="eyebrow" data-reveal>Contact</span>
+      <h1 data-reveal>Let's make something <em>great.</em></h1>
+      <p class="lead" data-reveal>The fastest way to reach us is WhatsApp. Tap and say hello.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:2.5rem">
+    <div class="wrap contact-grid">
+      <div class="wa-card on-dark" data-reveal>
+        <div class="ic"><Icon name="whatsapp" /></div>
+        <h2>Chat with us on <em>WhatsApp</em></h2>
+        <div class="num">{SITE.phoneDisplay}</div>
+        <a class="btn btn-accent btn-block" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" />Open WhatsApp</a>
+      </div>
+
+      <div>
+        <div class="socials">
+          <a class="soc" href={LINKS.instagram} target="_blank" rel="noopener" data-reveal>
+            <span class="ic"><Icon name="instagram" /></span><div><b>Instagram</b><span>@{SITE.instagram}</span></div><Icon name="up-right" />
+          </a>
+          <a class="soc" href={LINKS.tiktok} target="_blank" rel="noopener" data-reveal style="--d:80">
+            <span class="ic"><Icon name="tiktok" /></span><div><b>TikTok</b><span>@{SITE.tiktok}</span></div><Icon name="up-right" />
+          </a>
+          <a class="soc" href={LINKS.email} data-reveal style="--d:160">
+            <span class="ic"><Icon name="mail" /></span><div><b>Email</b><span>{SITE.email}</span></div><Icon name="up-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Quick start</span>
+      <h2 data-reveal style="margin:1rem 0 1.4rem;font-size:clamp(1.8rem,7vw,2.8rem)">What would you like to <em>order?</em></h2>
+      <div class="chips" data-reveal>
+        {topics.map((t) => <a class="chip" href={wa(`Hello EmBee Creativity, I'd like to order: ${t}.`)} target="_blank" rel="noopener">{t}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>
